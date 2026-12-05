@@ -25,6 +25,7 @@ export const test = base.extend<Fixtures>({
         password: PASSWORD,
       },
     })
+
     const jwt = await response.text()
 
     await use({ jwt })
