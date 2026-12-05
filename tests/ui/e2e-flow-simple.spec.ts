@@ -26,8 +26,10 @@ test('TL-17-2 login with correct credentials and verify order creation page', as
 })
 
 test('TL-23-1 verify order creation page', async ({ OrderCreation }) => {
+
   await OrderCreation.statusButton.checkVisible()
   await OrderCreation.usernameField.checkVisible()
   await OrderCreation.phoneField.checkVisible()
   await OrderCreation.commentField.checkVisible()
+
 })
