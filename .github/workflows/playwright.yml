@@ -32,6 +32,7 @@ jobs:
       - name: Run Playwright tests
         env:
           URL: ${{ vars.URL }}
+          BASE_API: ${{ vars.BASE_API }}
           TEST_USERNAME: ${{ secrets.TEST_USERNAME }}
           TEST_PASSWORD: ${{ secrets.TEST_PASSWORD }}
         run: npx playwright test
