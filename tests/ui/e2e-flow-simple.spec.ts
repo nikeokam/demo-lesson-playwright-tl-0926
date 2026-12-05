@@ -16,6 +16,7 @@ test('TL-17-1 signIn button disabled when incorrect data inserted', async ({ pag
 test('TL-17-2 login with correct credentials and verify order creation page', async ({ page }) => {
   const loginPage = new LoginPage(page)
   const orderCreationPage = new OrderPage(page)
+
   await loginPage.open()
   await loginPage.signIn(USERNAME, PASSWORD)
   await orderCreationPage.statusButton.checkVisible()
