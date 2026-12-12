@@ -2,6 +2,7 @@ import { Page } from '@playwright/test'
 import { Button } from '../atoms/Button'
 import { Input } from '../atoms/Input'
 import { BasePage } from './BasePage'
+import { SERVICE_URL } from '../../config/env-data'
 
 export class OrderPage extends BasePage {
   readonly page: Page
@@ -35,5 +36,9 @@ export class OrderPage extends BasePage {
 
   async createOrder(): Promise<void> {
     await this.orderButton.click()
+  }
+
+  async goto(): Promise<void> {
+    await this.page.goto(SERVICE_URL)
   }
 }

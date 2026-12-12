@@ -16,4 +16,8 @@ export abstract class BaseAtom {
   async checkAttached(attached = true): Promise<void> {
     await expect(this.atomLoc).toBeAttached({ attached })
   }
+
+  async toHaveText(text: string): Promise<void> {
+    await expect(this.atomLoc).toHaveText(text)
+  }
 }
