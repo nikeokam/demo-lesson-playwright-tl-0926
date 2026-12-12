@@ -1,4 +1,4 @@
-import { test as base } from '@playwright/test'
+import { expect, test as base } from '@playwright/test'
 import { USERNAME, PASSWORD, BASE_API, loginPath, orderPath } from '../config/env-data'
 import { OrderPage } from '../pom/pages/OrderPage'
 
@@ -64,9 +64,13 @@ export const test = base.extend<Fixtures>({
 
     const responseData = await response.json()
     const orderId = responseData.id
-    console.log('order created with id: ', orderId)
+
+
+    expect(response.ok()).toBeTruthy()
+    expect(orderId).toBeTruthy()
     await use(orderId)
+    console.log('order created with id: ', orderId)
   },
 })
 
-export { expect } from '@playwright/test'
+
